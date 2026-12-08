@@ -53,16 +53,17 @@ const CatalogClient = ({ initialProducts }: CatalogClientProps) => {
       </div>
 
       {/* Barra de Filtros */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-16 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-16 pb-8 border-b border-arcilla/15">
         <div className="flex flex-wrap gap-x-8 gap-y-3">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`font-sans text-[10px] tracking-[0.2em] uppercase transition-all ${
+              className={`font-sans text-[10px] tracking-[0.2em] uppercase transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "text-carbon border-b border-stone-800 pb-1"
-                  : "text-carbon-light hover:text-agua"
+                  ? "text-oliva border-b-2 border-oliva pb-1 font-medium"
+                  : "text-carbon-light hover:text-oliva pb-1"
               }`}
             >
               {cat}
@@ -77,7 +78,7 @@ const CatalogClient = ({ initialProducts }: CatalogClientProps) => {
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value)}
-            className="bg-transparent font-sans text-[10px] tracking-[0.2em] uppercase outline-none cursor-pointer text-stone-800 border-none focus:ring-0 hover:text-agua transition-colors"
+            className="bg-transparent font-sans text-[10px] tracking-[0.2em] uppercase outline-none cursor-pointer text-stone-800 border-none focus:ring-0 hover:text-oliva transition-colors"
           >
             <option value="recientes">Más recientes</option>
             <option value="precio-menor">Menor a mayor precio</option>
@@ -86,8 +87,8 @@ const CatalogClient = ({ initialProducts }: CatalogClientProps) => {
         </div>
       </div>
 
-      {/* Grid de productos */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16">
+      {/* Grid de productos: 1 por fila en móvil, 3 en tablet y 4 en escritorio */}
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16">
         {filteredProducts.map((product) => (
           // Usamos product._id que es como lo manda Sanity
           <ProductCard key={product._id} product={product} />
@@ -96,7 +97,7 @@ const CatalogClient = ({ initialProducts }: CatalogClientProps) => {
 
       {filteredProducts.length === 0 && (
         <div className="py-32 text-center">
-          <p className="font-serif italic text-stone-300 text-lg">
+          <p className="font-serif italic text-carbon/50 text-lg">
             Pronto saldrán nuevas piezas de esta categoría...
           </p>
         </div>

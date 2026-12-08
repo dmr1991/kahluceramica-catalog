@@ -63,11 +63,11 @@ export default defineType({
     }),
     defineField({
       name: "stock",
-      title: "Unidades disponibles",
+      title: "Unidades disponibles (Stock)",
       type: "number",
-      initialValue: 1,
-      // Se oculta si la pieza es bajo pedido
-      hidden: ({ document }) => !!document?.isMadeToOrder,
+      description:
+        "Si es bajo pedido y tienes piezas listas para entrega inmediata, coloca cuántas hay. Si no hay piezas hechas, coloca 0.",
+      initialValue: 0,
       validation: (Rule) => Rule.min(0),
     }),
     defineField({

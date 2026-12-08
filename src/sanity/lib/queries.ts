@@ -2,9 +2,10 @@
 
 import { client } from "./client";
 
-// Función para traer solo los productos disponibles de ENTREGA INMEDIATA (Catálogo e Inicio)
+// Función para traer solo los productos disponibles (Catálogo e Inicio):
+// Muestra piezas normales de entrega inmediata O piezas bajo pedido que tengan stock físico explícito (> 0)
 export async function getProducts() {
-  const query = `*[_type == "product" && isAvailable == true && isMadeToOrder != true] | order(orderRank asc, date desc) {
+  const query = `*[_type == "product" && isAvailable == true && (isMadeToOrder != true || (defined(stock) && stock > 0))] | order(orderRank asc, date desc) {
     _id,
     name,
     code,

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -15,20 +15,20 @@
     --card: 30 31% 94%;
     --card-foreground: 34 21% 20%;
 
-    /* Color de Acento: Agua (#7BA9A5) */
-    --primary: 176 23% 57%;
+    /* Color de Acento: Verde Oliva (#7B7B3E) */
+    --primary: 60 33% 36%;
     --primary-foreground: 30 32% 88%;
 
     /* Otros estados y elementos */
     --muted: 30 20% 80%;
     --muted-foreground: 33 15% 36%; /* Carbón Light */
-    
+
     --accent: 30 31% 94%;
     --accent-foreground: 34 21% 20%;
 
-    --border: 30 32% 88%;;
+    --border: 30 32% 88%;
     --input: 30 20% 80%;
-    --ring: 176 23% 57%;
+    --ring: 60 33% 36%;
 
     --radius: 0.1rem; /* Bordes más rectos y limpios */
   }
@@ -38,24 +38,29 @@
   * {
     border-color: hsl(var(--border));
   }
-  
+
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: 'Raleway', sans-serif;
+    font-family: "Raleway", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Cormorant Garamond", serif;
     font-weight: 500;
     line-height: 1.2;
   }
 
-  /* Mejora en la selección de texto para que combine con la marca */
+  /* Mejora en la selección de texto con tu verde oliva (#7B7B3E) */
   ::selection {
-    background-color: rgba(123, 169, 165, 0.3); /* Color Agua con opacidad */
+    background-color: rgba(123, 123, 62, 0.25);
     color: hsl(var(--foreground));
   }
 }
@@ -64,7 +69,7 @@
 @layer components {
   .hero-overlay {
     @apply absolute inset-0 mix-blend-multiply;
-    background-color: #3D3428; /* Usamos el color carbón puro */
+    background-color: #3d3428; /* Usamos el color carbón puro */
     opacity: 0.5;
   }
 }

@@ -1,46 +1,58 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-// Aceptamos el objeto 'product' que viene de Sanity
 const ProductCard = ({ product }: { product: any }) => {
+  const pathname = usePathname();
+  const isMadeToOrderRoute = pathname?.includes("/bajo-pedido");
+
+  // Regla 100% automática:
+  // - En /bajo-pedido se muestra siempre si la pieza es por encargo.
+  // - En cualquier otra página (catálogo general), solo se muestra si NO tiene stock físico.
+  const showMadeToOrderBadge =
+    product.isMadeToOrder && (isMadeToOrderRoute || !product.stock || product.stock <= 0);
+
   return (
-    <Link href={`/product/${product._id}`} className="group block">
-      <div className="aspect-[3/4] overflow-hidden rounded-sm bg-stone-100 mb-4 relative">
+    <Link
+      href={`/product/${product._id}`}
+      className="group flex flex-col overflow-hidden rounded-sm bg-white/80 backdrop-blur-xs border border-arcilla/15 shadow-xs transition-all"
+    >
+      <div className="aspect-[3/4] w-full overflow-hidden bg-stone-100 relative">
         <img
-          src={product.imageUrl} // Usamos la URL que extrajimos en la query
+          src={product.imageUrl}
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
         />
 
-        {/* Badge para piezas bajo pedido (como las Aurora Tumblers) */}
-        {product.isMadeToOrder && (
-          <span className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm text-[9px] tracking-widest uppercase px-2 py-1 text-stone-600 border border-stone-200">
+        {/* Badge automático según la ruta y el stock */}
+        {showMadeToOrderBadge && (
+          <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[9px] tracking-widest uppercase px-2.5 py-1 text-carbon border border-stone-200/60 shadow-xs">
             Bajo pedido
           </span>
         )}
       </div>
 
-      <div className="space-y-1">
-        <div className="flex justify-between items-start">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-stone-400">
-            {product.category}
-          </p>
-          {product.code && (
-            <p className="text-[10px] text-stone-300">{product.code}</p>
+      {/* Área inferior limpia con fondo suave detrás del texto */}
+      <div className="p-4 sm:p-5 bg-white/80 backdrop-blur-xs flex-1 flex flex-col justify-between space-y-2">
+        <div>
+          {product.category && (
+            <p className="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-stone-400 mb-1">
+              {product.category}
+            </p>
           )}
+
+          <h3
+            className="text-lg sm:text-xl font-light text-stone-800 group-hover:text-arcilla transition-colors"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            {product.name}
+          </h3>
         </div>
 
-        <h3
-          className="text-lg font-light text-stone-800"
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        >
-          {product.name}
-        </h3>
-
         {/* Lógica de precios en Quetzales */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 pt-1">
           {product.onSale ? (
             <>
               <p className="text-sm font-medium text-rose-700">
@@ -51,7 +63,7 @@ const ProductCard = ({ product }: { product: any }) => {
               </p>
             </>
           ) : (
-            <p className="text-sm text-stone-600 font-medium">
+            <p className="text-sm text-stone-700 font-medium">
               Q{product.price}
             </p>
           )}

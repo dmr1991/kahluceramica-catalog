@@ -62,7 +62,7 @@ const SobreKahlu = async () => {
       {/* Título: K A H L U */}
       <section className="pt-32 pb-16 md:pt-48 md:pb-20">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <p className="text-[10px] tracking-[0.5em] uppercase text-carbon mb-4">
+          <p className="text-[12px] tracking-[0.5em] uppercase text-carbon mb-4">
             La historia detrás de
           </p>
           <h1 className="text-5xl md:text-7xl font-light tracking-[0.6em] uppercase font-serif italic">
@@ -134,7 +134,7 @@ const SobreKahlu = async () => {
       </section>
 
       {/* Cita Especial */}
-      <section className="py-20 md:py-32 border-y border-arcilla/10 bg-crema/100">
+      <section className="py-20 md:py-32 border-y border-arcilla/10 bg-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <p className="text-2xl md:text-3xl font-serif font-light italic leading-relaxed text-carbon/90">
             "
@@ -217,7 +217,7 @@ const SobreKahlu = async () => {
             </Link>
             <Link
               href="/workshops"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-terracota text-crema px-8 py-4 text-[10px] tracking-[0.3em] uppercase hover:bg-terracota/90 transition-all rounded-sm shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-oliva text-crema px-8 py-4 text-[10px] tracking-[0.3em] uppercase hover:bg-terracota/90 transition-all rounded-sm shadow-sm"
             >
               Próximos Workshops
               <ArrowRight className="w-4 h-4" />
@@ -234,31 +234,6 @@ const SobreKahlu = async () => {
           </div>
         </div>
       </section>
-
-      {/* Footer minimalista */}
-      <footer className="border-t border-stone-100 py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-[10px] tracking-[0.4em] uppercase text-carbon-400">
-            © 2026 KAHLU CERÁMICA
-          </p>
-          <div className="flex items-center gap-6 text-[10px] tracking-widest uppercase text-carbon-400">
-            <a
-              href="mailto:kahluceramica@gmail.com"
-              className="hover:text-stone-400 transition-colors"
-            >
-              Email
-            </a>
-            <a
-              href="https://instagram.com/kahluceramica"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-stone-400 transition-colors"
-            >
-              Instagram
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

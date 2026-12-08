@@ -1,138 +1,125 @@
-// src/app/page.tsx
-"use client";
+import Link from "next/link";
+import { unstable_noStore as noStore } from "next/cache";
+import { ArrowRight } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import ProductSection from "@/components/ProductSection";
+import { getProducts } from "@/sanity/lib/queries"; // Importamos la conexión
 
-import { useState, useEffect } from "react";
-import { Instagram, Mail } from "lucide-react";
+export const dynamic = "force-dynamic";
 
-// Ajusta aquí la fecha y hora de tu lanzamiento
-const TARGET_DATE = new Date("2026-12-18T20:00:00").getTime();
+export default async function Home() {
+  noStore();
+  // Traemos los productos reales de Sanity
+  const allProducts = await getProducts();
 
-interface TimeLeft {
-  días: number;
-  horas: number;
-  min: number;
-  seg: number;
-}
-
-export default function ComingSoonPage() {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
-    días: 0,
-    horas: 0,
-    min: 0,
-    seg: 0,
-  });
-  const [mounted, setMounted] = useState<boolean>(false);
-
-  useEffect(() => {
-    setMounted(true);
-
-    const updateCountdown = () => {
-      const now = new Date().getTime();
-      const difference = TARGET_DATE - now;
-
-      if (difference <= 0) {
-        setTimeLeft({ días: 0, horas: 0, min: 0, seg: 0 });
-        return;
-      }
-
-      setTimeLeft({
-        días: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        horas: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        min: Math.floor((difference / 1000 / 60) % 60),
-        seg: Math.floor((difference / 1000) % 60),
-      });
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  // Filtramos usando los campos del esquema + exigimos stock > 0 para no mostrar agotados
+  const featured = allProducts.filter(
+    (p: any) => p.isFeatured && Number(p.stock) > 0,
+  );
+  const newPieces = allProducts.filter(
+    (p: any) => p.isNew && Number(p.stock) > 0,
+  );
 
   return (
-    <main className="fixed inset-0 z-50 overflow-y-auto min-h-screen w-full relative flex flex-col justify-between items-center p-6 sm:p-10 select-none text-white">
-      {/* Imagen Hero de Fondo */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/1_HERO_2026_pixeleado.jpg" 
-          alt="Proceso artesanal de cerámica"
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Capa de oscurecido para contraste */}
-        <div className="absolute inset-0 bg-black/55 backdrop-blur-[1px]" />
-      </div>
-
-      {/* Cabecera / Identidad */}
-      <header className="relative z-10 pt-6 sm:pt-10 flex flex-col items-center text-center">
-        {/* Si deseas mostrar el logo con silueta, descomenta la siguiente línea: */}
-        {/* <img src="/logo.png" alt="Logo Kahlu Cerámica" className="h-14 sm:h-18 w-auto object-contain mb-3 brightness-0 invert opacity-95" /> */}
-        <h1 className="text-xl sm:text-2xl tracking-[0.35em] uppercase font-light text-white drop-shadow-sm">
-          Kahlu Cerámica
-        </h1>
-        <p className="text-[10px] sm:text-[11px] tracking-[0.4em] uppercase text-white/70 mt-1">
-          Guatemala
-        </p>
-      </header>
-
-      {/* Núcleo / Mensaje y Contador */}
-      <section className="relative z-10 max-w-xl w-full text-center flex flex-col items-center py-12">
-        <p className="text-[10px] sm:text-[12px] tracking-[0.3em] uppercase text-white/80 mb-4">
-          Nuevo catálogo online
-        </p>
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif italic text-white drop-shadow-sm mb-6">
-          Nuevo lanzamiento próximamente
-        </h2>
-        <p className="text-xs sm:text-sm text-white/85 font-light leading-relaxed max-w-md mb-12">
-          Estamos modelando y preparando las horneadas de las nuevas piezas.
-          Pronto podrás ver las piezas disponibles.
-        </p>
-
-        {/* Contador (descomenta cuando quieras mostrar los números) */}
-        {/* {mounted && (
-          <div className="grid grid-cols-4 gap-3 sm:gap-6 w-full max-w-sm">
-            {(Object.entries(timeLeft) as [keyof TimeLeft, number][]).map(
-              ([unit, value]) => (
-                <div
-                  key={unit}
-                  className="bg-black/40 backdrop-blur-md border border-white/20 rounded-sm py-4 px-2 flex flex-col items-center shadow-lg"
-                >
-                  <span className="text-2xl sm:text-4xl font-serif italic text-white">
-                    {String(value).padStart(2, "0")}
-                  </span>
-                  <span className="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-1">
-                    {unit}
-                  </span>
-                </div>
-              ),
-            )}
-          </div>
-        )} */}
-      </section>
-
-      {/* Footer / Contacto */}
-      <footer className="relative z-10 pb-6 sm:pb-8 flex flex-col items-center gap-4">
-        <p className="text-[12px] tracking-widest uppercase text-white/80">
-          Acompáñanos en el proceso de la cerámica
-        </p>
-        <div className="flex items-center gap-6">
-          <a
-            href="https://instagram.com/kahluceramica"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs tracking-wider uppercase text-white hover:text-white/75 transition-colors"
-          >
-            <Instagram className="w-4 h-4" />
-            <span>@kahluceramica</span>
-          </a>
-          <span className="text-white/40">•</span>
-          <a
-            href="mailto:kahluceramica@gmail.com"
-            className="flex items-center gap-2 text-xs tracking-wider uppercase text-white hover:text-white/75 transition-colors"
-          >
-            <Mail className="w-4 h-4" />
-            <span>Contacto</span>
-          </a>
+    <div className="min-h-screen">
+      <Navbar /> {/* Asegúrate de que el Navbar esté aquí si lo necesitas */}
+      {/* Hero - El diseño elegante de KAHLU */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: "url('./1_HERO_2026.jpg')", //IMAGEN DE HERO
+          }}
+        >
+          <div className="absolute inset-0 bg-black/70" />{" "}
+          {/* Capa de oscurecimiento OVERLAY para mejorar la legibilidad */}
         </div>
-      </footer>
-    </main>
+        <div className="relative z-10 text-center text-white px-6">
+          <p className="text-xs md:text-sm tracking-[0.5em] uppercase mb-4 opacity-80">
+            Cerámica Artesanal
+          </p>
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-light tracking-[0.2em] mb-6 font-serif">
+            KAHLU
+          </h1>
+          <p className="text-sm md:text-base font-light tracking-wider max-w-md mx-auto mb-10 opacity-90">
+            Piezas decorativas y funcionales únicas modeladas y esmaltadas a
+            mano en Guatemala
+          </p>
+          <Link
+            href="/catalog"
+            className="inline-flex items-center gap-3 border border-white/60 px-8 py-3 text-xs tracking-[0.3em] uppercase hover:bg-white/10 transition-colors"
+          >
+            Explorar catálogo
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+      {/* Colección Destacada - Datos de Sanity */}
+      <ProductSection
+        title="Author's Favorites"
+        subtitle="Una selección especial"
+        products={featured.slice(0, 4)}
+        linkTo="/catalog"
+      />
+      {/* Divider quote - Estética artesanal */}
+      <section className="py-20 md:py-28 bg-white">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <p className="text-2xl md:text-3xl font-light italic leading-relaxed text-stone-600 font-serif">
+            "La cerámica enseña a ir despacio: dejar que las manos escuchen al
+            barro, que la tierra recuerde su forma, y que cada pieza guarde algo
+            del mundo que la inspiró."
+          </p>
+        </div>
+      </section>
+      {/* Nuevas Piezas - Datos de Sanity */}
+      <ProductSection
+        title="Piezas más recientes"
+        subtitle="Recién salidas del horno"
+        products={newPieces.slice(0, 4)}
+        linkTo="/catalog"
+      />
+      {/* CTA final */}
+      <section className="py-20 md:py-28 bg-white text-center">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-3xl md:text-4xl font-light mb-4 font-serif text-stone-800">
+            Todas las piezas disponibles
+          </h2>
+          <p className="text-stone-500 text-sm mb-8 max-w-md mx-auto">
+            Explora nuestro catálogo completo y encuentra la pieza perfecta para
+            tu espacio
+          </p>
+          <Link
+            href="/catalog"
+            className="inline-flex items-center gap-3 bg-stone-800 text-white px-8 py-3 text-xs tracking-[0.3em] uppercase hover:bg-stone-700 transition-colors"
+          >
+            Ver catálogo completo
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+      {/* Banner a Piezas Bajo Pedido */}
+      <section className="w-full py-16 sm:py-20 border-t border-arcilla/15 bg-white/0">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <p className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-carbon/70 mb-3">
+            Producción artesanal por encargo
+          </p>
+          <h3 className="text-2xl sm:text-3xl font-serif italic mb-4">
+            ¿Buscas una pieza del catálogo fijo de Kahlu Cerámica?
+          </h3>
+          <p className="text-xs sm:text-sm text-carbon/75 font-light max-w-md mx-auto leading-relaxed mb-6">
+            Conoce nuestra colección permanente de estilos disponibles para
+            producción bajo encargo, siguiendo los tiempos de producción de la
+            cerámica.
+          </p>
+          <Link
+            href="/bajo-pedido"
+            className="inline-flex items-center gap-2 border border-carbon/30 bg-terracota px-6 py-3 text-[9px] sm:text-[10px] tracking-[0.25em] text-white uppercase hover:bg-carbon hover:text-arena transition-all rounded-sm"
+          >
+            Ver piezas bajo pedido
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,12 +1,15 @@
+// src/app/layout.tsx
 import type { Metadata } from "next";
 import "./globals.css";
 import { Cormorant_Garamond, Raleway } from "next/font/google";
-import Navbar from "@/components/Navbar"; // ✅ Importamos la Navbar
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { OrderBagProvider } from "@/context/OrderBagContext";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-heading",
-  weight: ["300", "400", "500", "600", "700"], // Añadimos pesos para que se vea pro
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 const raleway = Raleway({
@@ -27,10 +30,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className={`${cormorant.variable} ${raleway.variable}`}>
-      {/* ✅ Agregamos la clase font-sans al body para que use Raleway por defecto */}
       <body className="min-h-screen bg-background font-sans antialiased">
-        <Navbar /> {/* ✅ Aquí aparece la Navbar en todo el sitio */}
-        <main>{children}</main>
+        <OrderBagProvider>
+          <div className="min-h-screen flex flex-col justify-between">
+            <div>
+              <Navbar />
+              <main>{children}</main>
+            </div>
+            <Footer />
+          </div>
+        </OrderBagProvider>
       </body>
     </html>
   );

@@ -25,6 +25,24 @@ const InstagramIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+// Icono de Facebook con el mismo trazo minimalista
+const FacebookIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
+
 const ProductDetailClient = ({ product }: { product: any }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showForm, setShowForm] = useState(false);
@@ -33,6 +51,10 @@ const ProductDetailClient = ({ product }: { product: any }) => {
   const [copied, setCopied] = useState(false);
 
   const emailAddress = "kahluceramica@gmail.com";
+
+  // Solo muestra avisos de "Bajo pedido" si está marcada así Y no tiene stock físico (<= 0)
+  const showMadeToOrderInfo =
+    product.isMadeToOrder && (!product.stock || product.stock <= 0);
 
   // Usamos el array de imágenes de Sanity o la imagen principal si no hay más
   const images = product.allImages || [product.imageUrl];
@@ -91,6 +113,11 @@ const ProductDetailClient = ({ product }: { product: any }) => {
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
+              {showMadeToOrderInfo && (
+                <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[9px] tracking-[0.2em] uppercase px-2.5 py-1 text-carbon border border-stone-200/70">
+                  Bajo pedido
+                </span>
+              )}
             </div>
             {images.length > 1 && (
               <div className="grid grid-cols-4 gap-4">
@@ -98,7 +125,7 @@ const ProductDetailClient = ({ product }: { product: any }) => {
                   <button
                     key={index}
                     onClick={() => setCurrentImageIndex(index)}
-                    className={`aspect-square bg-stone-50 overflow-hidden border ${currentImageIndex === index ? "border-agua opacity-100" : "border-arenaopacity-80"}`}
+                    className={`aspect-square bg-stone-50 overflow-hidden border ${currentImageIndex === index ? "border-agua opacity-100" : "border-arena/80"}`}
                   >
                     <img
                       src={img}
@@ -113,9 +140,17 @@ const ProductDetailClient = ({ product }: { product: any }) => {
 
           {/* Info */}
           <div className="flex flex-col justify-center">
-            <p className="text-[10px] tracking-[0.3em] uppercase text-carbon mb-2">
-              {product.category}
-            </p>
+            <div className="flex flex-wrap items-center gap-3 mb-2">
+              <p className="text-[10px] tracking-[0.3em] uppercase text-carbon">
+                {product.category}
+              </p>
+              {showMadeToOrderInfo && (
+                <span className="text-[9px] tracking-[0.25em] uppercase px-2 py-0.5 border border-arcilla/30 bg-white/60 text-arcilla">
+                  Bajo pedido
+                </span>
+              )}
+            </div>
+
             <h1 className="text-4xl md:text-5xl font-serif font-light text-stone-800 mb-6 tracking-tight">
               {product.name}
             </h1>
@@ -137,28 +172,41 @@ const ProductDetailClient = ({ product }: { product: any }) => {
               )}
             </div>
 
-            <div className="prose prose-sm text-carbon font-light leading-relaxed mb-12 italic">
+            <div className="prose prose-sm text-carbon font-light leading-relaxed mb-10 italic">
               <p>
                 {product.description ||
                   "Pieza única modelada a mano con procesos artesanales."}
               </p>
             </div>
 
-            {/* Acciones */}
+            {/* Acciones alineadas a la estética del catálogo */}
             <div className="space-y-6">
-              <button
-                onClick={() => {
-                  setShowForm(!showForm);
-                  setIsSuccess(false);
-                }}
-                className="w-full bg-agua text-white py-4 text-xs tracking-[0.3em] uppercase hover:bg-agua-dark transition-all duration-500 ease-in-out"
-              >
-                {showForm
-                  ? "Cerrar Formulario"
-                  : product.isMadeToOrder
-                    ? "Encargar Pieza"
-                    : "Consultar Disponibilidad"}
-              </button>
+              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-arcilla/15">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowForm(!showForm);
+                    setIsSuccess(false);
+                  }}
+                  className="inline-flex items-center justify-center border border-carbon/25 bg-white/70 text-carbon px-5 py-2.5 text-[9px] tracking-[0.2em] uppercase hover:bg-white transition-all rounded-xs cursor-pointer"
+                >
+                  {showForm
+                    ? "Cerrar consulta"
+                    : "Enviar consulta sobre la pieza"}
+                </button>
+              </div>
+
+              {showMadeToOrderInfo && (
+                <div className="p-4 bg-white/60 border border-arcilla/15 rounded-xs text-xs text-carbon/75 font-light leading-relaxed">
+                  <p className="text-[9px] tracking-[0.25em] uppercase text-arcilla font-medium mb-1">
+                    Pieza bajo pedido
+                  </p>
+                  <p>
+                    Se elabora por encargo siguiendo los tiempos de modelado,
+                    secado, esmaltado y horneado (estimado de 8 a 14 semanas segun ciclos de quema).
+                  </p>
+                </div>
+              )}
 
               <div className="flex flex-col items-center gap-4 pt-6">
                 <div className="flex items-center gap-8 text-carbon">
@@ -175,6 +223,14 @@ const ProductDetailClient = ({ product }: { product: any }) => {
                     className="hover:opacity-40 transition-all duration-500 ease-in-out"
                   >
                     <InstagramIcon className="w-5 h-5" />
+                  </a>
+                  <a
+                    href="https://facebook.com/kahluceramica"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-40 transition-all duration-500 ease-in-out"
+                  >
+                    <FacebookIcon className="w-5 h-5" />
                   </a>
                   <button
                     onClick={copyToClipboard}
@@ -232,7 +288,7 @@ const ProductDetailClient = ({ product }: { product: any }) => {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full flex items-center justify-center gap-2 border border-stone-400 text-carbon py-3 text-[10px] tracking-[0.3em] uppercase hover:bg-arena hover:text-carbon transition-all duration-500 ease-in-out disabled:opacity-50"
+                        className="w-full flex items-center justify-center gap-2 bg-carbon text-arena py-3 text-[9px] tracking-[0.25em] uppercase hover:bg-carbon/90 transition-all rounded-xs cursor-pointer disabled:opacity-50"
                       >
                         {isSubmitting ? "Enviando..." : "Enviar"}{" "}
                         <Send className="w-3 h-3" />

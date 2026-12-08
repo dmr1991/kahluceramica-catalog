@@ -20,7 +20,7 @@ module.exports = {
         // TUS COLORES DE MARCA KAHLU
         arcilla: "#ad9f7f",
         terracota: "#A0623A",
-        oliva: "#7B7B3E",
+        oliva: "#8A8D5F",
         arena: "#EDE0D4",
         agua: "#7BA9A5",
         "agua-dark": "#5E8E8A",

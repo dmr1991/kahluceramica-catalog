@@ -62,8 +62,8 @@ const WorkshopsPage = async () => {
         {/* Hero */}
         <section className="w-full pt-28 pb-12 sm:pt-36 md:pt-48 md:pb-20 overflow-hidden">
           <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 text-center">
-            <p className="text-[9px] sm:text-[10px] tracking-[0.3em] sm:tracking-[0.5em] uppercase text-carbon mb-3 sm:mb-4">
-              Aprender y crear con las manos
+            <p className="text-[9px] sm:text-[12px] tracking-[0.3em] sm:tracking-[0.5em] uppercase text-carbon mb-3 sm:mb-4">
+              Aprende y crea con las manos
             </p>
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-[0.15em] sm:tracking-[0.25em] md:tracking-[0.3em] uppercase font-serif italic mb-4 sm:mb-6 whitespace-nowrap">
               Workshops
@@ -275,7 +275,7 @@ const WorkshopsPage = async () => {
                     href="https://facebook.com/kahluceramica"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-carbon/20 px-6 py-3.5 text-[9px] sm:text-[10px] tracking-[0.25em] uppercase hover:bg-terracota hover:text-arenatransition-all rounded-sm text-carbon"
+                    className="w-full sm:w-auto inline-flex items-center text-crema justify-center gap-2 border border-carbon/20 px-6 py-3.5 text-[9px] sm:text-[10px] tracking-[0.25em] uppercase bg-oliva hover:bg-oliva/90 hover:text-arenatransition-all rounded-sm text-carbon"
                   >
                     <Facebook className="w-3.5 h-3.5" />
                     Facebook
@@ -287,30 +287,6 @@ const WorkshopsPage = async () => {
         </section>
       </div>
 
-     {/* Footer minimalista */}
-      <footer className="border-t border-stone-100 py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-[10px] tracking-[0.4em] uppercase text-carbon-400">
-            © 2026 KAHLU CERÁMICA
-          </p>
-          <div className="flex items-center gap-6 text-[10px] tracking-widest uppercase text-carbon-400">
-            <a
-              href="mailto:kahluceramica@gmail.com"
-              className="hover:text-stone-400 transition-colors"
-            >
-              Email
-            </a>
-            <a
-              href="https://instagram.com/kahluceramica"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-stone-400 transition-colors"
-            >
-              Instagram
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };
